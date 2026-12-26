@@ -1,5 +1,7 @@
 # Cascabel: a web framework for the Rattle programming language
 
+[![CI](https://github.com/eaguad1337/rattle-cascabel/actions/workflows/ci.yml/badge.svg)](https://github.com/eaguad1337/rattle-cascabel/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **Cascabel** is a minimal, Express-style **web framework and HTTP library for [Rattle](https://github.com/anthropics/rattle)**, the Rust-like, dependently-typed language from Anthropic. It gives Rattle an HTTP/1.1 server, a request parser, a router, middleware and JSON, with no dependency outside Rattle's standard library.
 
 > [!WARNING]
@@ -194,7 +196,7 @@ The defaults are 16 KiB of headers, a 1 MiB body, 30 second timeouts, 100 reques
 
 | | |
 |---|---|
-| Logic | 45 tests pass under `cargo test`, including real sockets, pipelining, slow clients and timeouts |
+| Logic | 45 tests pass under `cargo test` on Linux, on every push, including real sockets, pipelining, slow clients and timeouts |
 | Rattle build | **Not yet compiled with the Rattle compiler.** Bootstrapping it needs 32 GiB of memory, which the machine this was written on doesn't have. |
 | Proofs | None yet. The Bazel rules say `proved = False`. |
 
@@ -244,6 +246,10 @@ Created by **Eduardo Aguad** ([@eaguad](https://instagram.com/eaguad) on Instagr
 
 Thanks to the Rattle team at Anthropic for the language, and to Express for the API that this borrows.
 
+## Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
-[MIT](LICENSE) © 2026 Eduardo Aguad
+[MIT](LICENSE) © 2026 Eduardo Aguad. Use it, change it and ship it, as long as the copyright notice stays.
