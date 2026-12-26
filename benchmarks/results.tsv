@@ -1,0 +1,16 @@
+cascabel	hello	130080	0.40	1.97
+cascabel	json	136120	0.39	1.87
+go	hello	90590	0.72	9.06
+go	json	83569	0.72	9.01
+java	hello	53975	1.10	3.09
+java	json	58402	1.01	2.36
+fastify	hello	43369	1.46	2.23
+fastify	json	43960	1.46	1.84
+express	hello	14110	3.98	9.71
+express	json	13837	4.04	9.68
+fastapi	hello	17833	3.63	6.77
+fastapi	json	18710	3.35	7.11
+flask	hello	8620	8.05	20.29
+flask	json	8299	9.90	46.69
+php	hello	14008	2.02	26.29
+php	json	13953	2.23	10.37

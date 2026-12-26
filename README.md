@@ -35,6 +35,7 @@ fn main() {
 - [Packages](#packages)
 - [Quick start](#quick-start)
 - [Guide](#guide): routing, requests, responses, middleware, JSON, testing
+- [Benchmarks](#benchmarks)
 - [Status and honest limits](#status-and-honest-limits)
 - [Roadmap](#roadmap)
 - [FAQ](#faq)
@@ -87,7 +88,7 @@ curl localhost:3000/hello/rattle
 
 ### The demo
 
-[`examples/demo`](examples/demo) is a link shortener in about 150 lines: a web page, a JSON API and redirects, all served by Cascabel.
+[`examples/demo`](examples/demo) is a link shortener in about 170 lines: a web page, a JSON API and redirects, all served by Cascabel.
 
 ```sh
 cargo run -p demo          # or `coil run` in examples/demo, with a Rattle toolchain
@@ -202,6 +203,14 @@ app.configure(config);
 ```
 
 The defaults are 16 KiB of headers, a 1 MiB body, 30 second timeouts, 100 requests per connection and 256 open connections.
+
+## Benchmarks
+
+![Requests per second by server: Cascabel 130,080, Go 90,590, Java 53,975, Fastify 43,369, FastAPI 17,833, Express 14,110, PHP 14,008, Flask 8,620](benchmarks/chart.svg)
+
+On a text route with one parameter, Cascabel served about 130,000 requests per second on a 2 vCPU machine, ahead of Go's `net/http` (91,000), Fastify (43,000) and Express (14,000).
+
+**These are not Rattle's numbers.** The sources were compiled with rustc for this run, so the chart shows that the design is lean, not how fast the Rattle compiler's output is. The method, the full table and the caveats are in [`benchmarks/`](benchmarks).
 
 ## Status and honest limits
 
