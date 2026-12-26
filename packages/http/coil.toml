@@ -1,0 +1,12 @@
+[package]
+name = "cascabel_http"
+version = "0.1.0"
+kind = "library"
+description = "HTTP/1.1 request parser and response writer for Rattle"
+license = "MIT"
+authors = "Eduardo Aguad"
+repository = "https://github.com/eaguad1337/rattle-cascabel"
+# Proofs have not been attempted yet, so Bazel builds these crates unproved.
+proved = false
+
+[dependencies]

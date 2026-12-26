@@ -1,0 +1,5 @@
+/target/
+/bazel-*
+/MODULE.bazel.lock
+rattle_modules/
+Cargo.lock

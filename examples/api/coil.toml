@@ -1,0 +1,13 @@
+[package]
+name = "api"
+version = "0.1.0"
+kind = "binary"
+description = "JSON API example with Cascabel"
+license = "MIT"
+authors = "Eduardo Aguad"
+repository = "https://github.com/eaguad1337/rattle-cascabel"
+# Proofs have not been attempted yet, so Bazel builds these crates unproved.
+proved = false
+
+[dependencies]
+cascabel = { path = "../../packages/cascabel" }

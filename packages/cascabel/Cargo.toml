@@ -1,0 +1,14 @@
+[package]
+name = "cascabel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+cascabel_http = { path = "../../packages/http" }
+cascabel_router = { path = "../../packages/router" }
+cascabel_json = { path = "../../packages/json" }
+cascabel_server = { path = "../../packages/server" }

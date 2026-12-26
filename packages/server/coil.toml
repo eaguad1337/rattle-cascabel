@@ -1,0 +1,13 @@
+[package]
+name = "cascabel_server"
+version = "0.1.0"
+kind = "library"
+description = "Blocking HTTP/1.1 server for Rattle"
+license = "MIT"
+authors = "Eduardo Aguad"
+repository = "https://github.com/eaguad1337/rattle-cascabel"
+# Proofs have not been attempted yet, so Bazel builds these crates unproved.
+proved = false
+
+[dependencies]
+cascabel_http = { path = "../http" }

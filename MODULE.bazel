@@ -1,0 +1,11 @@
+"""Cascabel, a web framework for the Rattle programming language."""
+
+module(name = "cascabel")
+
+bazel_dep(name = "rattle")
+
+# Point this at the `rattle/` folder of your checkout of https://github.com/anthropics/rattle.
+local_path_override(
+    module_name = "rattle",
+    path = "../rattle/rattle",
+)

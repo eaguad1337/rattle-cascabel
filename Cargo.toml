@@ -1,0 +1,13 @@
+# Cascabel targets Rattle. Its sources are in Rattle's Rust dialect, so this
+# workspace lets rustc and `cargo test` cross-check them while the Rattle
+# toolchain is still slow to bootstrap. It isn't how the packages are consumed.
+[workspace]
+resolver = "2"
+members = ["packages/*", "examples/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Eduardo Aguad"]
+repository = "https://github.com/eaguad1337/rattle-cascabel"
