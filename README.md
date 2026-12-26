@@ -85,6 +85,17 @@ bazel run //examples/hello
 curl localhost:3000/hello/rattle
 ```
 
+### The demo
+
+[`examples/demo`](examples/demo) is a link shortener in about 150 lines: a web page, a JSON API and redirects, all served by Cascabel.
+
+```sh
+cargo run -p demo          # or `coil run` in examples/demo, with a Rattle toolchain
+# open http://localhost:3000
+```
+
+It shows routes with parameters, middleware, JSON in and out, HTML, redirects and input validation. The other examples are [`hello`](examples/hello), the smallest app, and [`api`](examples/api), a JSON API.
+
 ### Without Rattle
 
 The sources are in Rattle's [Rust dialect](https://github.com/anthropics/rattle/blob/main/rattle/tests/dialect/README.md), which is why the files end in `.rs`. Until you have a Rattle compiler, Cargo can run them:

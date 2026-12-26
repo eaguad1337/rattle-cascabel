@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cascabel demo: a link shortener written for Rattle</title>
+<style>
+  :root { color-scheme: light dark; --ink: #1c1b18; --paper: #f6f3ea; --line: #d9d3c2; --accent: #b4541a; --soft: #6b665a; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #efe9da; --paper: #171612; --line: #37342c; --accent: #e88a4a; --soft: #a39c8b; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 ui-sans-serif, system-ui, sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font: 700 2rem/1.15 ui-serif, Georgia, serif; margin: 0 0 8px; text-wrap: balance; }
+  p.lead { color: var(--soft); margin: 0 0 28px; }
+  form { display: flex; gap: 8px; flex-wrap: wrap; }
+  input { flex: 1 1 260px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; font: inherit; }
+  button { padding: 12px 18px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font: 600 1rem/1 inherit; cursor: pointer; }
+  input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #error { color: var(--accent); min-height: 1.5em; margin: 8px 0 20px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--soft); font-weight: 600; }
+  td.hits, th.hits { text-align: right; font-variant-numeric: tabular-nums; }
+  td.target { word-break: break-all; color: var(--soft); }
+  a { color: var(--accent); }
+  .empty { color: var(--soft); padding: 20px 8px; }
+  footer { margin-top: 36px; color: var(--soft); font-size: .9rem; }
+  code { font: .9em ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<main>
+  <h1>A link shortener served by Cascabel</h1>
+  <p class="lead">This page, its JSON API and its redirects come from one small program written for the Rattle programming language.</p>
+  <form id="form">
+    <input id="url" name="url" type="url" placeholder="https://example.com/a/long/address" aria-label="Address to shorten" required>
+    <button type="submit">Shorten</button>
+  </form>
+  <div id="error" role="alert"></div>
+  <table>
+    <thead><tr><th>Short link</th><th>Goes to</th><th class="hits">Visits</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <footer>Links live in memory and vanish when the server stops. Try <code>curl -i</code> on a short link to see the redirect.</footer>
+</main>
+<script>
+  const rows = document.getElementById('rows');
+  const error = document.getElementById('error');
+
+  function cell(className, child) {
+    const td = document.createElement('td');
+    if (className) td.className = className;
+    td.append(child);
+    return td;
+  }
+
+  async function refresh() {
+    const links = await (await fetch('/api/links')).json();
+    rows.replaceChildren();
+    if (links.length === 0) {
+      const td = cell('empty', 'No links yet. Shorten the first one.');
+      td.colSpan = 3;
+      const tr = document.createElement('tr');
+      tr.append(td);
+      rows.append(tr);
+      return;
+    }
+    for (const link of links) {
+      const anchor = document.createElement('a');
+      anchor.href = '/' + link.code;
+      anchor.textContent = location.host + '/' + link.code;
+      const tr = document.createElement('tr');
+      tr.append(cell('', anchor), cell('target', link.url), cell('hits', String(link.visits)));
+      rows.append(tr);
+    }
+  }
+
+  document.getElementById('form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    error.textContent = '';
+    const input = document.getElementById('url');
+    const response = await fetch('/api/links', { method: 'POST', body: JSON.stringify({ url: input.value }) });
+    if (!response.ok) {
+      error.textContent = (await response.json()).error;
+      return;
+    }
+    input.value = '';
+    refresh();
+  });
+
+  window.addEventListener('focus', refresh);
+  refresh();
+</script>
+</body>
+</html>
